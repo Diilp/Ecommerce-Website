@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ElectroShop | Premium Electronics Store</title>
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem("electroshop-theme");
+      const preferredTheme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", savedTheme || preferredTheme);
+    }());
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">E</span>
+      <span>ElectroShop</span>
+    </a>
+
+    <nav class="site-nav">
+      <a href="#featured">Products</a>
+      <a href="product.html">Spotlight</a>
+      <a href="login.html" data-account-nav>Log In</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color mode">
+        <span class="theme-toggle-icon" data-theme-icon>Light</span>
+      </button>
+      <div data-auth-slot></div>
+      <a class="nav-pill" href="cart.html" data-cart-nav>
+        Cart
+        <span class="count-badge" data-cart-count>0</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="section hero hero-showcase">
+      <div class="hero-shell">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow" id="hero-eyebrow">Trending Collection</p>
+            <h1 id="hero-title">Flagship electronics, cleaner deals, and faster browsing in one storefront.</h1>
+            <p class="hero-text" id="hero-text">
+              Move through launches, spotlight picks, and best-value tech without getting buried in clutter.
+            </p>
+
+            <div class="hero-actions">
+              <a class="primary-button" id="hero-primary-link" href="#featured">Shop now</a>
+              <a class="secondary-button" id="hero-secondary-link" href="product.html">Browse collection</a>
+            </div>
+
+            <div class="hero-points" id="hero-points">
+              <span class="hero-point">Fast checkout</span>
+              <span class="hero-point">Fresh launches</span>
+              <span class="hero-point">Best value picks</span>
+            </div>
+          </div>
+
+          <div class="hero-stage" data-stage>
+            <div class="stage-grid"></div>
+            <div class="hero-stage-track" id="hero-stage-track"></div>
+            <div class="hero-stage-status">
+              <span class="stage-label" id="hero-stage-badge">Featured</span>
+              <div class="hero-stage-meta">
+                <strong id="hero-stage-name">ElectroShop Picks</strong>
+                <span id="hero-stage-price">NPR 0</span>
+              </div>
+            </div>
+            <div class="stage-floating-chip" id="hero-stage-chip">Fast shipping</div>
+          </div>
+        </div>
+
+        <div class="hero-slider-footer">
+          <div class="hero-mini-grid" id="hero-mini-grid"></div>
+          <div class="carousel-controls">
+            <button class="carousel-nav" type="button" data-hero-nav="prev" aria-label="Previous hero slide">&larr;</button>
+            <div class="carousel-dots" id="hero-dots"></div>
+            <button class="carousel-nav" type="button" data-hero-nav="next" aria-label="Next hero slide">&rarr;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="featured" class="section">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Featured Products</p>
+          <h2>Browse launch-ready rows with quicker comparisons and tighter product cards.</h2>
+        </div>
+        <p class="section-note" id="catalog-count">Loading product rows...</p>
+      </div>
+
+      <div class="catalog-toolbar">
+        <label class="catalog-search" for="product-search">
+          <span class="catalog-search-label">Quick search</span>
+          <input id="product-search" type="search" placeholder="Search by product name, category, or feature">
+        </label>
+      </div>
+
+      <div class="filter-row" id="category-filters"></div>
+      <div class="showcase-stack" id="product-showcase"></div>
+    </section>
+
+    <section class="section story-strip story-strip-compact">
+      <article class="story-card">
+        <p class="eyebrow">Quick Picks</p>
+        <h3>Flagships up front</h3>
+        <p>See new arrivals, spotlight items, and strong category picks in shorter, easier-to-scan rows.</p>
+      </article>
+      <article class="story-card">
+        <p class="eyebrow">Compact Actions</p>
+        <h3>Denser card rhythm</h3>
+        <p>Buy Now, Add to Cart, and Details stay grouped tightly so product cards feel faster and more retail-like.</p>
+      </article>
+      <article class="story-card">
+        <p class="eyebrow">Built To Browse</p>
+        <h3>Slider-first shopping</h3>
+        <p>Move through 3 to 4 products at a time with a cleaner rhythm that feels closer to a modern electronics marketplace.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>ElectroShop brings together premium electronics for home, office, and everyday life.</p>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="cart.html" data-cart-nav>Cart</a>
+      <a href="login.html" data-account-nav>Log In</a>
+    </div>
+  </footer>
+
+  <script src="js/runtime-config.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/whatsapp-contact.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

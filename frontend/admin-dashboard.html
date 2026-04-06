@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ElectroShop | Admin Dashboard</title>
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem("electroshop-theme");
+      const preferredTheme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", savedTheme || preferredTheme);
+    }());
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">E</span>
+      <span>ElectroShop</span>
+    </a>
+
+    <nav class="site-nav">
+      <a href="index.html">Storefront</a>
+      <a href="admin-dashboard.html" class="is-active-link">Dashboard</a>
+      <a href="product.html">Spotlight</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color mode">
+        <span class="theme-toggle-icon" data-theme-icon>Light</span>
+      </button>
+      <div data-auth-slot></div>
+    </div>
+  </header>
+
+  <main class="section admin-page">
+    <div class="admin-shell">
+      <aside class="admin-sidebar">
+        <div class="admin-sidebar-head">
+          <p class="eyebrow">Admin Console</p>
+          <h1>ElectroShop control room</h1>
+          <p class="section-note">Use one compact workspace to handle orders, featured products, catalog changes, and payment setup.</p>
+        </div>
+
+        <nav class="admin-dashboard-nav admin-sidebar-nav" aria-label="Admin sections">
+          <button class="admin-nav-button is-active" type="button" data-admin-view-button="orders">
+            <span class="admin-nav-glyph">OD</span>
+            <span class="admin-nav-copy">
+              <strong>Order Desk</strong>
+              <small>Active queue</small>
+            </span>
+            <span class="admin-nav-count" id="admin-nav-orders-count">0</span>
+          </button>
+          <button class="admin-nav-button" type="button" data-admin-view-button="delivered">
+            <span class="admin-nav-glyph">DL</span>
+            <span class="admin-nav-copy">
+              <strong>Delivered</strong>
+              <small>Finished orders</small>
+            </span>
+            <span class="admin-nav-count" id="admin-nav-delivered-count">0</span>
+          </button>
+          <button class="admin-nav-button" type="button" data-admin-view-button="new-arrivals">
+            <span class="admin-nav-glyph">NA</span>
+            <span class="admin-nav-copy">
+              <strong>New Arrivals</strong>
+              <small>Homepage picks</small>
+            </span>
+            <span class="admin-nav-count" id="admin-nav-new-arrival-count">0</span>
+          </button>
+          <button class="admin-nav-button" type="button" data-admin-view-button="spotlight">
+            <span class="admin-nav-glyph">SP</span>
+            <span class="admin-nav-copy">
+              <strong>Spotlight</strong>
+              <small>Featured products</small>
+            </span>
+            <span class="admin-nav-count" id="admin-nav-spotlight-count">0</span>
+          </button>
+          <button class="admin-nav-button" type="button" data-admin-view-button="products">
+            <span class="admin-nav-glyph">PD</span>
+            <span class="admin-nav-copy">
+              <strong>Products</strong>
+              <small>Catalog updates</small>
+            </span>
+            <span class="admin-nav-count" id="admin-nav-products-count">0</span>
+          </button>
+          <button class="admin-nav-button" type="button" data-admin-view-button="payments">
+            <span class="admin-nav-glyph">PY</span>
+            <span class="admin-nav-copy">
+              <strong>Payments</strong>
+              <small>Bank and eSewa</small>
+            </span>
+            <span class="admin-nav-count admin-nav-count-text">Setup</span>
+          </button>
+        </nav>
+
+        <article class="admin-sidebar-card">
+          <p class="eyebrow">Operator Mode</p>
+          <h3>Keep the screen practical</h3>
+          <p>Buttons, cards, and forms stay tighter here so one person can review, update, and move fast without scrolling through oversized controls.</p>
+        </article>
+      </aside>
+
+      <div class="admin-content">
+        <section class="admin-panel admin-worktop">
+          <div>
+            <p class="eyebrow" id="admin-current-view-eyebrow">Order Desk</p>
+            <h2 id="admin-current-view-title">Active and recent customer orders</h2>
+            <p class="section-note" id="admin-current-view-note">Review new checkouts, update statuses, and keep customers informed from one compact workspace.</p>
+          </div>
+          <div class="admin-worktop-actions">
+            <a class="ghost-button admin-mini-button" href="index.html">Storefront</a>
+            <a class="ghost-button admin-mini-button" href="product.html">Spotlight Page</a>
+          </div>
+        </section>
+
+        <section class="admin-metrics-grid">
+          <article class="admin-panel admin-metric-card">
+            <p class="eyebrow">Products</p>
+            <h2 id="dashboard-product-count">0</h2>
+            <p class="section-note">Total catalog items.</p>
+          </article>
+          <article class="admin-panel admin-metric-card">
+            <p class="eyebrow">Spotlight</p>
+            <h2 id="dashboard-spotlight-count">0</h2>
+            <p class="section-note">Products featured now.</p>
+          </article>
+          <article class="admin-panel admin-metric-card">
+            <p class="eyebrow">New Arrivals</p>
+            <h2 id="dashboard-new-arrival-count">0</h2>
+            <p class="section-note">Homepage launch picks.</p>
+          </article>
+          <article class="admin-panel admin-metric-card">
+            <p class="eyebrow">Open Orders</p>
+            <h2 id="dashboard-open-order-count">0</h2>
+            <p class="section-note">Needs action now.</p>
+          </article>
+          <article class="admin-panel admin-metric-card">
+            <p class="eyebrow">Delivered</p>
+            <h2 id="dashboard-delivered-count">0</h2>
+            <p class="section-note">Completed orders.</p>
+          </article>
+        </section>
+
+        <section class="admin-view-stack">
+          <section class="admin-panel admin-orders-panel" data-admin-view="orders">
+            <div class="admin-panel-header">
+              <div>
+                <p class="eyebrow">Order Details</p>
+                <h2>Active and recent customer orders</h2>
+              </div>
+              <button class="secondary-button admin-mini-button" type="button" id="refresh-orders-button">Refresh Orders</button>
+            </div>
+            <div class="admin-list" id="admin-orders-list"></div>
+          </section>
+
+          <section class="admin-panel admin-orders-panel hidden" data-admin-view="delivered">
+            <div class="admin-panel-header">
+              <div>
+                <p class="eyebrow">Delivered Orders</p>
+                <h2>Completed delivery history</h2>
+              </div>
+              <button class="secondary-button admin-mini-button" type="button" id="refresh-delivered-orders-button">Refresh Delivered</button>
+            </div>
+            <div class="admin-list" id="admin-delivered-orders-list"></div>
+          </section>
+
+          <section class="admin-panel hidden" data-admin-view="spotlight">
+            <div class="admin-panel-header">
+              <div>
+                <p class="eyebrow">Spotlight Items</p>
+                <h2>Choose the strongest products to feature first</h2>
+              </div>
+              <button class="secondary-button admin-mini-button" type="button" id="refresh-spotlight-products-button">Refresh Spotlight</button>
+            </div>
+            <div class="admin-spotlight-intro">
+              <article class="admin-list-card">
+                <p class="eyebrow">Featured Picks</p>
+                <p>Use this section to choose the products that appear on the Spotlight page first, without jumping between multiple screens.</p>
+              </article>
+            </div>
+            <div class="admin-list" id="admin-spotlight-products-list"></div>
+          </section>
+
+          <section class="admin-panel hidden" data-admin-view="new-arrivals">
+            <div class="admin-panel-header">
+              <div>
+                <p class="eyebrow">New Arrivals</p>
+                <h2>Choose which products appear as fresh launches on the homepage</h2>
+              </div>
+              <button class="secondary-button admin-mini-button" type="button" id="refresh-new-arrivals-button">Refresh New Arrivals</button>
+            </div>
+            <div class="admin-spotlight-intro">
+              <article class="admin-list-card">
+                <p class="eyebrow">Hero Picks</p>
+                <p>Mark recent launches or fresh stock here so the homepage slider and new arrival rows stay current.</p>
+              </article>
+            </div>
+            <div class="admin-list" id="admin-new-arrivals-list"></div>
+          </section>
+
+          <section class="admin-grid hidden" data-admin-view="products">
+            <section class="admin-panel">
+              <div class="admin-panel-header">
+                <div>
+                  <p class="eyebrow">Update Products</p>
+                  <h2 id="product-form-title">Add New Product</h2>
+                </div>
+                <button class="ghost-button admin-mini-button hidden" type="button" id="cancel-product-edit">Cancel Edit</button>
+              </div>
+
+              <form class="admin-form" id="product-form">
+                <input type="hidden" id="product-id">
+
+                <label>
+                  Product Name
+                  <input id="product-name" type="text" required>
+                </label>
+
+                <div class="admin-form-grid">
+                  <label>
+                    Price
+                    <input id="product-price" type="number" min="0" required>
+                  </label>
+                  <label>
+                    Stock Quantity
+                    <input id="product-stock" type="number" min="0" required>
+                  </label>
+                </div>
+
+                <label>
+                  Description
+                  <textarea id="product-description" rows="4" required></textarea>
+                </label>
+
+                <div class="admin-form-grid">
+                  <label>
+                    Category
+                    <select id="product-category" required>
+                      <option value="">Select a category</option>
+                    </select>
+                  </label>
+                  <label>
+                    Product Images (up to 3)
+                    <input id="product-image-file" type="file" accept="image/*" multiple>
+                  </label>
+                </div>
+
+                <div class="image-preview-card hidden" id="product-image-preview-card">
+                  <div class="image-preview-grid" id="product-image-preview-grid"></div>
+                </div>
+
+                <label>
+                  Features
+                  <input id="product-features" type="text" placeholder="Feature 1, Feature 2, Feature 3">
+                </label>
+
+                <label class="checkbox-row">
+                  <input id="product-is-spotlight" type="checkbox">
+                  <span>Show this product in Spotlight as a best or newest featured item</span>
+                </label>
+
+                <label class="checkbox-row">
+                  <input id="product-is-new-arrival" type="checkbox">
+                  <span>Mark this product as a New Arrival for the homepage and customer catalog</span>
+                </label>
+
+                <p class="form-message hidden" id="product-form-message" role="status" aria-live="polite"></p>
+
+                <div class="admin-actions">
+                  <button class="primary-button admin-mini-button" type="submit" id="product-submit-button">Add Product</button>
+                  <button class="secondary-button admin-mini-button" type="button" id="refresh-products-button">Refresh Products</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="admin-panel">
+              <div class="admin-panel-header">
+                <div>
+                  <p class="eyebrow">Product List</p>
+                  <h2>Current products</h2>
+                </div>
+              </div>
+              <div class="admin-list" id="admin-products-list"></div>
+            </section>
+          </section>
+
+          <section class="admin-view-stack hidden" data-admin-view="payments">
+            <section class="admin-panel">
+              <div class="admin-panel-header">
+                <div>
+                  <p class="eyebrow">Payment Verification</p>
+                  <h2>Review online payments and update customers fast</h2>
+                </div>
+                <button class="secondary-button admin-mini-button" type="button" id="refresh-payment-verification-button">Refresh Queue</button>
+              </div>
+              <div class="admin-payment-grid">
+                <section class="admin-list-card">
+                  <div class="admin-panel-header">
+                    <div>
+                      <p class="eyebrow">Awaiting Review</p>
+                      <h3>Online payment queue</h3>
+                    </div>
+                  </div>
+                  <div class="admin-list" id="admin-payment-verification-list"></div>
+                </section>
+
+                <section class="admin-list-card">
+                  <div class="admin-panel-header">
+                    <div>
+                      <p class="eyebrow">Payment History</p>
+                      <h3>Verified and resolved payments</h3>
+                    </div>
+                  </div>
+                  <div class="admin-list" id="admin-payment-history-list"></div>
+                </section>
+              </div>
+            </section>
+
+            <section class="admin-panel">
+              <div class="admin-panel-header">
+                <div>
+                  <p class="eyebrow">Payment Settings</p>
+                  <h2>Manage online payment details for Nepal</h2>
+                </div>
+              </div>
+
+              <form class="admin-form" id="payment-settings-form">
+                <div class="admin-form-grid">
+                  <label>
+                    Bank Name
+                    <input id="payment-bank-name" type="text" placeholder="e.g. NIC Asia Bank">
+                  </label>
+                  <label>
+                    Bank Account Name
+                    <input id="payment-bank-account-name" type="text" placeholder="ElectroShop Pvt. Ltd.">
+                  </label>
+                </div>
+
+                <div class="admin-form-grid">
+                  <label>
+                    Bank Account Number
+                    <input id="payment-bank-account-number" type="text" placeholder="Account number">
+                  </label>
+                  <label>
+                    Bank QR Scanner Image
+                    <input id="payment-bank-qr-file" type="file" accept="image/*">
+                  </label>
+                </div>
+
+                <div class="image-preview-card hidden" id="payment-bank-qr-preview-card">
+                  <img id="payment-bank-qr-preview" class="image-preview" alt="Bank QR preview">
+                </div>
+
+                <div class="admin-form-grid">
+                  <label>
+                    eSewa Name
+                    <input id="payment-esewa-name" type="text" placeholder="ElectroShop">
+                  </label>
+                  <label>
+                    eSewa ID
+                    <input id="payment-esewa-id" type="text" placeholder="9800000000">
+                  </label>
+                </div>
+
+                <label>
+                  WhatsApp Contact Number
+                  <input id="payment-whatsapp-number" type="text" placeholder="+97798XXXXXXXX">
+                </label>
+
+                <p class="form-message hidden" id="payment-settings-message" role="status" aria-live="polite"></p>
+
+                <div class="admin-actions">
+                  <button class="primary-button admin-mini-button" type="submit">Save Payment Settings</button>
+                  <button class="secondary-button admin-mini-button" type="button" id="refresh-payment-settings-button">Refresh Payment Settings</button>
+                </div>
+              </form>
+            </section>
+          </section>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>ElectroShop brings together premium electronics for home, office, and everyday life.</p>
+    <div class="footer-links">
+      <a href="index.html">Store</a>
+      <a href="login.html">Customer Account</a>
+      <a href="admin-login.html">Admin Login</a>
+    </div>
+  </footer>
+
+  <script src="js/runtime-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/admin-dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ElectroShop | Log In</title>
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem("electroshop-theme");
+      const preferredTheme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", savedTheme || preferredTheme);
+    }());
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">E</span>
+      <span>ElectroShop</span>
+    </a>
+
+    <nav class="site-nav">
+      <a href="index.html">Shop</a>
+      <a href="product.html">Products</a>
+      <a href="login.html" class="is-active-link" data-account-nav>Log In</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color mode">
+        <span class="theme-toggle-icon" data-theme-icon>Light</span>
+      </button>
+      <div data-auth-slot></div>
+      <a class="nav-pill" href="cart.html" data-cart-nav>
+        Cart
+        <span class="count-badge" data-cart-count>0</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="section auth-page">
+    <div class="auth-layout">
+      <section class="auth-showcase">
+        <p class="eyebrow">Member Access</p>
+        <h1>Sign in to manage your electronics orders, favorites, and account details.</h1>
+        <p>
+          Access saved products, track recent purchases, and return to the electronics you were
+          comparing before checkout.
+        </p>
+
+        <div class="auth-highlights">
+          <article class="story-card">
+            <p class="eyebrow">Saved Carts</p>
+            <h3>Return to your selected devices instantly</h3>
+            <p>Keep your favorite phones, laptops, speakers, and TVs ready whenever you come back to shop.</p>
+          </article>
+          <article class="story-card">
+            <p class="eyebrow">Order Tracking</p>
+            <h3>Follow every electronics order with ease</h3>
+            <p>Track shipping updates, review order history, and manage account preferences from one dashboard.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="auth-card">
+        <section class="auth-choice-panel" id="auth-choice-panel">
+          <p class="eyebrow">Start Here</p>
+          <h2>Do you already have an account?</h2>
+          <p class="section-note">Choose one option first. We will show the full sign-in or sign-up form only after you decide.</p>
+          <div class="auth-choice-actions">
+            <button class="primary-button full-width" type="button" data-auth-start="login" data-auth-start-role="customer">Yes, Customer Sign In</button>
+            <button class="secondary-button full-width" type="button" data-auth-start="register" data-auth-start-role="customer">No, Create Customer Account</button>
+            <button class="ghost-button full-width" type="button" data-auth-start="login" data-auth-start-role="admin">Admin Login</button>
+          </div>
+        </section>
+
+        <section class="auth-session hidden" id="auth-session-panel">
+          <div class="auth-session-card">
+            <p class="eyebrow">Active Session</p>
+            <h3 id="session-name">Signed in</h3>
+            <p id="session-details" class="section-note"></p>
+            <div class="auth-session-actions">
+              <a class="primary-button" href="index.html">Buy Now</a>
+              <a class="secondary-button" href="product.html">Continue Shopping</a>
+              <a class="secondary-button" href="user/orders.html">Order History</a>
+              <a class="secondary-button hidden" href="admin-dashboard.html" id="admin-dashboard-link">Open Dashboard</a>
+              <button class="secondary-button" type="button" data-logout-button>Log Out</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="auth-session hidden" id="account-orders-panel">
+          <div class="auth-session-card">
+            <div class="admin-panel-header">
+              <div>
+                <p class="eyebrow">My Orders</p>
+                <h3>Track your current order status</h3>
+              </div>
+              <button class="ghost-button" type="button" id="refresh-orders-button">Refresh</button>
+            </div>
+            <div class="order-history" id="account-orders-list"></div>
+          </div>
+        </section>
+
+        <section class="auth-flow-panel hidden" id="auth-flow-panel">
+          <div class="auth-flow-header">
+            <div class="auth-tabs" role="tablist" aria-label="Account actions">
+              <button class="auth-tab is-active" type="button" data-auth-mode="login">Sign In</button>
+              <button class="auth-tab" type="button" data-auth-mode="register">Create Account</button>
+            </div>
+            <button class="ghost-button auth-back-button" type="button" id="auth-back-button">Back</button>
+          </div>
+
+          <p class="eyebrow" id="auth-eyebrow">Sign In</p>
+          <h2 id="auth-title">Welcome back</h2>
+          <p class="section-note" id="auth-description">Sign in to continue shopping your favorite electronics.</p>
+
+          <form class="auth-form" id="auth-form">
+            <label class="hidden" id="name-field">
+              Full Name
+              <input type="text" name="name" placeholder="Your full name" autocomplete="name">
+            </label>
+
+            <fieldset class="role-selector" id="role-selector">
+              <legend>Account Type</legend>
+              <div class="role-selector-grid">
+                <label class="role-option">
+                  <input type="radio" name="role" value="customer" checked>
+                  <span class="role-option-card">
+                    <strong>Customer / Buyer</strong>
+                    <small>Shop, save your account, and continue to checkout.</small>
+                  </span>
+                </label>
+                <label class="role-option">
+                  <input type="radio" name="role" value="admin">
+                  <span class="role-option-card">
+                    <strong>Admin / Seller</strong>
+                    <small>Use the single seller account to manage the store side.</small>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <label>
+              Email
+              <input type="email" name="email" placeholder="you@example.com" autocomplete="email">
+            </label>
+
+            <label id="password-field">
+              Password
+              <span class="password-field">
+                <input type="password" name="password" placeholder="Enter your password" autocomplete="current-password">
+                <button class="password-toggle" type="button" data-password-toggle aria-label="Show password" aria-pressed="false">
+                  <svg class="password-toggle-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z"></path>
+                    <circle cx="12" cy="12" r="3.2"></circle>
+                  </svg>
+                </button>
+              </span>
+            </label>
+
+            <section class="hidden customer-registration-otp-panel" id="customer-registration-otp-panel">
+              <button class="secondary-button full-width" type="button" id="send-customer-registration-otp-button">Send OTP to Email</button>
+              <label class="hidden" id="customer-registration-otp-field">
+                Email Verification Code
+                <input type="text" name="customerRegistrationOtp" placeholder="Enter the 6-digit code from your email" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+                <small class="field-help">We will send a one-time verification code to your customer email before the account is created.</small>
+              </label>
+            </section>
+
+            <section class="hidden admin-otp-panel" id="admin-otp-panel">
+              <button class="secondary-button full-width" type="button" id="send-otp-button">Send OTP to Email</button>
+              <label class="hidden" id="otp-field">
+                Email OTP
+                <input type="text" name="otp" placeholder="Enter the 6-digit code" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+                <small class="field-help">We will send a one-time verification code to the admin email above.</small>
+              </label>
+            </section>
+
+            <p class="form-message hidden" id="form-message" role="status" aria-live="polite"></p>
+
+            <div class="auth-row">
+              <label class="checkbox-row">
+                <input type="checkbox" name="rememberMe">
+                <span>Remember me</span>
+              </label>
+              <a href="product.html">Need help?</a>
+            </div>
+
+            <button type="submit" class="primary-button full-width" id="submit-button">Sign In</button>
+            <button type="button" class="secondary-button full-width" id="switch-button">Create Account</button>
+          </form>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>ElectroShop brings together premium electronics for home, office, and everyday life.</p>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="cart.html" data-cart-nav>Cart</a>
+      <a href="product.html">Featured Audio</a>
+    </div>
+  </footer>
+
+  <script src="js/runtime-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/order-pdf.js"></script>
+  <script src="js/whatsapp-contact.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

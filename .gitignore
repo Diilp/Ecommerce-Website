@@ -1,0 +1,16 @@
+node_modules/
+backend/node_modules/
+
+backend/.env
+backend/*.log
+backend/*.err
+backend/*.out.log
+backend/*.err.log
+backend/server-error.log
+backend/bg-server.log
+backend/bg-server.err
+backend/review-server.out.log
+backend/review-server.err.log
+
+.DS_Store
+Thumbs.db

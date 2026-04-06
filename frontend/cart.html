@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ElectroShop | Cart</title>
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem("electroshop-theme");
+      const preferredTheme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", savedTheme || preferredTheme);
+    }());
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">E</span>
+      <span>ElectroShop</span>
+    </a>
+
+    <nav class="site-nav">
+      <a href="index.html">Shop</a>
+      <a href="product.html">Spotlight</a>
+      <a href="login.html" data-account-nav>Log In</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color mode">
+        <span class="theme-toggle-icon" data-theme-icon>Light</span>
+      </button>
+      <div data-auth-slot></div>
+      <a class="nav-pill is-active" href="cart.html" data-cart-nav>
+        Cart
+        <span class="count-badge" data-cart-count>0</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="section cart-page">
+    <div class="page-intro">
+      <p class="eyebrow">Your Cart</p>
+      <h1>Your selected electronics, all in one place.</h1>
+      <p>
+        Review your phones, audio devices, wearables, and home electronics before checkout.
+        Adjust quantity, compare totals, and continue shopping anytime.
+      </p>
+    </div>
+
+    <div class="cart-shell">
+      <section class="cart-list" id="cart-items"></section>
+      <aside class="summary-card hidden" id="cart-summary"></aside>
+    </div>
+
+    <section class="empty-state hidden" id="empty-cart"></section>
+  </main>
+
+  <footer class="site-footer">
+    <p>ElectroShop brings together premium electronics for home, office, and everyday life.</p>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="product.html">Featured Build</a>
+      <a href="login.html" data-account-nav>Log In</a>
+    </div>
+  </footer>
+
+  <script src="js/runtime-config.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/whatsapp-contact.js"></script>
+</body>
+</html>

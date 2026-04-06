@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ElectroShop | Admin Login</title>
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem("electroshop-theme");
+      const preferredTheme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", savedTheme || preferredTheme);
+    }());
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">E</span>
+      <span>ElectroShop</span>
+    </a>
+
+    <nav class="site-nav">
+      <a href="index.html">Store</a>
+      <a href="login.html">Customer Account</a>
+      <a href="admin-login.html" class="is-active-link">Admin Login</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color mode">
+        <span class="theme-toggle-icon" data-theme-icon>Light</span>
+      </button>
+      <div data-auth-slot></div>
+      <a class="nav-pill" href="admin-dashboard.html">Dashboard</a>
+    </div>
+  </header>
+
+  <main class="section auth-page">
+    <div class="auth-layout">
+      <section class="auth-showcase">
+        <p class="eyebrow">Seller Access</p>
+        <h1>Sign in as the ElectroShop seller to manage products, stock, and orders.</h1>
+        <p>Use the admin account to add catalog items, update inventory, and reply to customers with order status messages.</p>
+      </section>
+
+      <section class="auth-card">
+        <p class="eyebrow">Admin Login</p>
+        <h2>Seller dashboard access</h2>
+        <p class="section-note">Only seller accounts can enter the admin dashboard.</p>
+
+        <form class="auth-form" id="admin-login-form">
+          <label>
+            Email
+            <input type="email" name="email" placeholder="admin@example.com" autocomplete="email" required>
+          </label>
+
+          <label>
+            Password
+            <span class="password-field">
+              <input type="password" name="password" placeholder="Enter your admin password" autocomplete="current-password" required>
+              <button class="password-toggle" type="button" data-password-toggle aria-label="Show password" aria-pressed="false">
+                <svg class="password-toggle-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z"></path>
+                  <circle cx="12" cy="12" r="3.2"></circle>
+                </svg>
+              </button>
+            </span>
+          </label>
+
+          <p class="form-message hidden" id="admin-login-message" role="status" aria-live="polite"></p>
+
+          <button type="submit" class="primary-button full-width" id="admin-login-submit">Sign In as Admin</button>
+          <a class="secondary-button full-width" href="login.html">Go to Customer Account</a>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>ElectroShop brings together premium electronics for home, office, and everyday life.</p>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="login.html">Customer Login</a>
+      <a href="admin-dashboard.html">Dashboard</a>
+    </div>
+  </footer>
+
+  <script src="js/runtime-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/admin-login.js"></script>
+</body>
+</html>

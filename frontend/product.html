@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ElectroShop | Spotlight</title>
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem("electroshop-theme");
+      const preferredTheme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", savedTheme || preferredTheme);
+    }());
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">E</span>
+      <span>ElectroShop</span>
+    </a>
+
+    <nav class="site-nav">
+      <a href="index.html">Shop</a>
+      <a href="product.html" class="is-active-link">Spotlight</a>
+      <a href="login.html" data-account-nav>Log In</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color mode">
+        <span class="theme-toggle-icon" data-theme-icon>Light</span>
+      </button>
+      <div data-auth-slot></div>
+      <a class="nav-pill" href="cart.html" data-cart-nav>
+        Cart
+        <span class="count-badge" data-cart-count>0</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="page-intro">
+      <p class="eyebrow">Spotlight</p>
+      <h1>Explore the products your store is featuring right now.</h1>
+      <p>
+        This page highlights the products the seller has chosen to feature. Compare design,
+        performance, and key specifications before placing your next order.
+      </p>
+    </div>
+
+    <section id="product-detail" class="product-shell"></section>
+
+    <section class="related-section">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">You May Also Like</p>
+          <h2>More electronics you may want to explore.</h2>
+        </div>
+        <p class="section-note">Discover similar devices and add them to your setup in seconds.</p>
+      </div>
+      <div class="product-grid compact-grid" id="related-products"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>ElectroShop brings together premium electronics for home, office, and everyday life.</p>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="cart.html" data-cart-nav>Cart</a>
+      <a href="login.html" data-account-nav>Log In</a>
+    </div>
+  </footer>
+
+  <script src="js/runtime-config.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/whatsapp-contact.js"></script>
+  <script src="js/product.js"></script>
+</body>
+</html>
